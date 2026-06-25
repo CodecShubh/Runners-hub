@@ -1,0 +1,184 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+.login-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+/* 🔥 cinematic sky overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(255,140,0,0.25), transparent 40%),
+              radial-gradient(circle at 80% 30%, rgba(255,0,100,0.18), transparent 50%),
+              linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0.85));
+}
+
+/* 🧊 glass card */
+.login-card {
+  position: relative;
+  z-index: 2;
+  width: 360px;
+  padding: 35px;
+  border-radius: 22px;
+
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(18px);
+
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+
+  color: white;
+  text-align: center;
+
+  animation: floatCard 4s ease-in-out infinite;
+}
+
+/* title */
+.title {
+  font-size: 26px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-bottom: 20px;
+}
+
+/* inputs */
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+
+  border: none;
+  border-radius: 12px;
+
+  background: rgba(255,255,255,0.12);
+  color: white;
+
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus {
+  background: rgba(255,255,255,0.18);
+  transform: scale(1.02);
+}
+
+input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+/* 🚀 neon button */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(90deg, #ff6a00, #ff2e63, #ff6a00);
+  background-size: 200%;
+
+  color: white;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.4s;
+
+  animation: glowMove 3s infinite linear;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(255, 50, 100, 0.4);
+}
+
+/* links */
+.links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.links span:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* 🌟 floating orbs */
+.orb {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.6;
+}
+
+.orb1 {
+  background: #ff6a00;
+  top: 20%;
+  left: 10%;
+  animation: drift1 6s infinite ease-in-out;
+}
+
+.orb2 {
+  background: #ff2e63;
+  bottom: 20%;
+  right: 10%;
+  animation: drift2 7s infinite ease-in-out;
+}
+
+/* animations */
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glowMove {
+  0% { background-position: 0% }
+  100% { background-position: 200% }
+}
+
+@keyframes drift1 {
+  0%, 100% { transform: translate(0,0); }
+  50% { transform: translate(30px, -20px); }
+}
+
+@keyframes drift2 {
+  0%, 100% { transform: translate(0,0); }
+  50% { transform: translate(-30px, 20px); }
+}
